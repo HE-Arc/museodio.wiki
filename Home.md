@@ -25,7 +25,7 @@ Le but de ce projet web sera de enregistrer d’une manière persistante les not
 * Page d'inscription
 * Page de création de compte
 * Page avec la carte et les pins audio
-* Page pour télécharger vers le serveur des fichiers audio
+* Mis en place de l'interface pour télécharger des fichiers audio depuis les dossiers de l'ordinateur
 
 
 
