@@ -13,3 +13,4 @@ Au début du projet, nous avons réfléchi et fait un schéma représentant la b
 
 ![MuseodioDB](https://user-images.githubusercontent.com/55545596/66131379-9fa95880-e5f3-11e9-973a-0c86f5a3398a.JPG)
 
+Notre relation N-N sera la relation d'amitié entre des utilisateurs. Un utilisateur peut être ami avec plusieurs utilisateurs qui lui-même peut avoir plusieurs amis. Il y aura donc une table "amis" reliant les id de deux utilisateurs.
