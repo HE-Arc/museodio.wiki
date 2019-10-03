@@ -7,5 +7,28 @@ Ce projet consiste à faire la partie backend de notre projet d’application mo
 
 Le but de ce projet web sera de enregistrer d’une manière persistante les notes audio. Cela nous permettra également d’ajouter une partie administrative de l’application. Par exemple, gérer les notes audio ou pouvoir importer un fichier audio depuis les fichiers de son ordinateur.
 
+## Objectifs
+
+### API
+
+* Retourner les notes audio à proximité de l'utilisateur
+* Télécharger vers le serveur un fichier audio
+* Télécharger vers le client un fichier audio
+* Connexion d'un utilisateur
+* Inscription d'un utilisateur
+* Rechercher des utilisateurs
+* Envoyer une requête d’amitié à un utilisateur
+* Accepter ou refuser une requête d’amitié
+
+### Interfaces
+
+* Page d'inscription
+* Page de création de compte
+* Page avec la carte et les pins audio
+* Page pour télécharger vers le serveur des fichiers audio
+
+
+
+
 
 
