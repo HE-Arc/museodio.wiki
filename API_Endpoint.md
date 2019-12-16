@@ -13,4 +13,6 @@ To generate the audo doc enter in a terminal :
 php artisan apidoc:generate
 ```
 
+The endpoints are described in details at :
+
 [[https://github.com/HE-Arc/museodio/blob/master/resources/docs/source/index.md]]
