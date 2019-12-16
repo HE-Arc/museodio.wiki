@@ -8,9 +8,9 @@ Ceci est la page d'acceuil, depuis celle-ci on a la possibilité d'ouvrir le mod
 
 Il faut scroller le modal vers le bas pour accéder au bouton pour confirmer l'enregistrement.  
 
-Et pour finir il y'a la modal pour se connecter.
+Et pour finir il y a la modal pour se connecter.
 
-Une fois l'enregistrement ou la connection établi l'utilisateur sera redirigé sur la page uniquement accessible aux utilisateurs possédant un compte.
+Une fois l'enregistrement ou la connexion établi l'utilisateur sera redirigé sur la page uniquement accessible aux utilisateurs possédant un compte.
 
 ![Login](images/museodio_sign_in.PNG)
 
