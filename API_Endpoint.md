@@ -1,3 +1,5 @@
+**Attention** : Par manque de temps les paramètres des routes n'ont pas été définis dans la configuration, pour cette raison les réponses retournent parfois des messages d'erreur.
+
 ---
 title: API Reference
 
@@ -58,12 +60,81 @@ fetch(url, {
 ```
 
 
-> Example response (500):
+> Example response (200):
 
 ```json
-{
-    "message": "Server Error"
-}
+[
+    {
+        "firstName": "Callie",
+        "lastName": "Zieme",
+        "longitude": 7.973789,
+        "latitude": 46.581542,
+        "file_name": "11_2019_11_07_13_26_02.mp3"
+    },
+    {
+        "firstName": "Tanner",
+        "lastName": "Altenwerth",
+        "longitude": 7.191558,
+        "latitude": 46.10806,
+        "file_name": "11_2019_11_07_13_26_02.mp3"
+    },
+    {
+        "firstName": "Estel",
+        "lastName": "Feest",
+        "longitude": 7.937804,
+        "latitude": 46.616126,
+        "file_name": "11_2019_11_07_13_26_02.mp3"
+    },
+    {
+        "firstName": "Jenifer",
+        "lastName": "Kirlin",
+        "longitude": 6.359132,
+        "latitude": 46.121207,
+        "file_name": "11_2019_11_07_13_26_02.mp3"
+    },
+    {
+        "firstName": "Kamille",
+        "lastName": "Auer",
+        "longitude": 6.408893,
+        "latitude": 46.335483,
+        "file_name": "11_2019_11_07_13_26_02.mp3"
+    },
+    {
+        "firstName": "Reynold",
+        "lastName": "Hoppe",
+        "longitude": 7.455684,
+        "latitude": 46.961507,
+        "file_name": "11_2019_11_07_13_26_02.mp3"
+    },
+    {
+        "firstName": "Tanner",
+        "lastName": "Altenwerth",
+        "longitude": 6.665998,
+        "latitude": 46.391669,
+        "file_name": "11_2019_11_07_13_26_02.mp3"
+    },
+    {
+        "firstName": "Raina",
+        "lastName": "Jacobs",
+        "longitude": 6.961543,
+        "latitude": 46.68292,
+        "file_name": "11_2019_11_07_13_26_02.mp3"
+    },
+    {
+        "firstName": "Jenifer",
+        "lastName": "Kirlin",
+        "longitude": 6.801694,
+        "latitude": 46.205429,
+        "file_name": "11_2019_11_07_13_26_02.mp3"
+    },
+    {
+        "firstName": "Raina",
+        "lastName": "Jacobs",
+        "longitude": 7.385577,
+        "latitude": 46.952591,
+        "file_name": "11_2019_11_07_13_26_02.mp3"
+    }
+]
 ```
 
 ### HTTP Request
@@ -107,11 +178,30 @@ fetch(url, {
 ```
 
 
-> Example response (401):
+> Example response (200):
 
 ```json
 {
-    "message": "Unauthenticated."
+    "error": {
+        "longitude": [
+            "The longitude field is required."
+        ],
+        "latitude": [
+            "The latitude field is required."
+        ],
+        "audio": [
+            "The audio field is required."
+        ]
+    },
+    "test": {
+        "attributes": {},
+        "request": {},
+        "query": {},
+        "server": {},
+        "files": {},
+        "cookies": {},
+        "headers": {}
+    }
 }
 ```
 
@@ -156,11 +246,11 @@ fetch(url, {
 ```
 
 
-> Example response (401):
+> Example response (500):
 
 ```json
 {
-    "message": "Unauthenticated."
+    "message": "Server Error"
 }
 ```
 
@@ -169,52 +259,6 @@ fetch(url, {
 
 
 <!-- END_ecd151c7a9f1edcb09194b93195fdc5b -->
-
-<!-- START_db848b3d4a12c6e7eb87c3bea62773b2 -->
-## api/audio-notes/check/{file_name}
-> Example request:
-
-```bash
-curl -X GET \
-    -G "http://127.0.0.1:8000/api/audio-notes/check/1" \
-    -H "Content-Type: application/json" \
-    -H "Accept: application/json" \
-    -H "Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImp0aSI6IjYzMThmNGQ2MTA5OTQ5OTgzOTc4YmYzOThlNjJlMzg5OGYwMzg3MTA5M2QzMGVjZmQwMWFjZTk5MDcwZWFhNzhkYzJmYzcyOTM2MTYwNjVhIn0.eyJhdWQiOiIxIiwianRpIjoiNjMxOGY0ZDYxMDk5NDk5ODM5NzhiZjM5OGU2MmUzODk4ZjAzODcxMDkzZDMwZWNmZDAxYWNlOTkwNzBlYWE3OGRjMmZjNzI5MzYxNjA2NWEiLCJpYXQiOjE1NzYzMjM2NTMsIm5iZiI6MTU3NjMyMzY1MywiZXhwIjoxNjA3OTQ2MDUzLCJzdWIiOiIxMSIsInNjb3BlcyI6W119.4iO7cKwB6CF-Kb9_mbsjR38oPAWP3GSDrHHOZ4hmVulcf3Pk5tLq5B2GHZsOXZmXV7awffq53nDIxddGmbIbxpZr9Qv6dkRfK-lMBeeicgF2X4l5RIJ0UCj6WIXM6gfSZeTU8Lu-eHkA-zKmM8bDskqufu6T3AfLSyz3dftldDWPskPl4_iXNQAJW6r1elmyhuO96STQzgCl4yVQuNjVJ9qfTU_kgAhM_qHxR6Dus6gbebtuenWvgLp3eoE2ZFAFUq5S_Ah2AT07fYLswNYTcbiqgkgD8ixzxlwSbYT-dvwp5n6ZPhspaw_zQWiFEYJ9VurF16hGKE0RBMnEhFU1SklpE4qlTBkyQxN_210i1xn21OFFGTeyQpXuBy-bZCP9I3CSpv9fIYpsbOwXYvqoAE3cOe2CLg_LhWfuM47tdz1NX97nldGYhUevWzxVJLplCoRfF6WA45T5CG5t_USZt46yU2ZMZ3YjR-t0-1QfOh1hZn_9KzKbfaKNFbsvwEpvPHGieI5mUte7VW01qPMutRh2XPl2KbfS-LP2nLZ2sLTnapia2BQXaBsGcMdkOKn7JKwY455cZeeP2FouBWy_IF0hBZUXeUqLY2R3F-8THvlxTQwT02ePttdI3zB1QQpgLOPZVIMZaR7ZKikEbNXr7so9CxoRFdsiPTQzWzGlvao"
-```
-
-```javascript
-const url = new URL(
-    "http://127.0.0.1:8000/api/audio-notes/check/1"
-);
-
-let headers = {
-    "Content-Type": "application/json",
-    "Accept": "application/json",
-    "Authorization": "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImp0aSI6IjYzMThmNGQ2MTA5OTQ5OTgzOTc4YmYzOThlNjJlMzg5OGYwMzg3MTA5M2QzMGVjZmQwMWFjZTk5MDcwZWFhNzhkYzJmYzcyOTM2MTYwNjVhIn0.eyJhdWQiOiIxIiwianRpIjoiNjMxOGY0ZDYxMDk5NDk5ODM5NzhiZjM5OGU2MmUzODk4ZjAzODcxMDkzZDMwZWNmZDAxYWNlOTkwNzBlYWE3OGRjMmZjNzI5MzYxNjA2NWEiLCJpYXQiOjE1NzYzMjM2NTMsIm5iZiI6MTU3NjMyMzY1MywiZXhwIjoxNjA3OTQ2MDUzLCJzdWIiOiIxMSIsInNjb3BlcyI6W119.4iO7cKwB6CF-Kb9_mbsjR38oPAWP3GSDrHHOZ4hmVulcf3Pk5tLq5B2GHZsOXZmXV7awffq53nDIxddGmbIbxpZr9Qv6dkRfK-lMBeeicgF2X4l5RIJ0UCj6WIXM6gfSZeTU8Lu-eHkA-zKmM8bDskqufu6T3AfLSyz3dftldDWPskPl4_iXNQAJW6r1elmyhuO96STQzgCl4yVQuNjVJ9qfTU_kgAhM_qHxR6Dus6gbebtuenWvgLp3eoE2ZFAFUq5S_Ah2AT07fYLswNYTcbiqgkgD8ixzxlwSbYT-dvwp5n6ZPhspaw_zQWiFEYJ9VurF16hGKE0RBMnEhFU1SklpE4qlTBkyQxN_210i1xn21OFFGTeyQpXuBy-bZCP9I3CSpv9fIYpsbOwXYvqoAE3cOe2CLg_LhWfuM47tdz1NX97nldGYhUevWzxVJLplCoRfF6WA45T5CG5t_USZt46yU2ZMZ3YjR-t0-1QfOh1hZn_9KzKbfaKNFbsvwEpvPHGieI5mUte7VW01qPMutRh2XPl2KbfS-LP2nLZ2sLTnapia2BQXaBsGcMdkOKn7JKwY455cZeeP2FouBWy_IF0hBZUXeUqLY2R3F-8THvlxTQwT02ePttdI3zB1QQpgLOPZVIMZaR7ZKikEbNXr7so9CxoRFdsiPTQzWzGlvao",
-};
-
-fetch(url, {
-    method: "GET",
-    headers: headers,
-})
-    .then(response => response.json())
-    .then(json => console.log(json));
-```
-
-
-> Example response (401):
-
-```json
-{
-    "message": "Unauthenticated."
-}
-```
-
-### HTTP Request
-`GET api/audio-notes/check/{file_name}`
-
-
-<!-- END_db848b3d4a12c6e7eb87c3bea62773b2 -->
 
 <!-- START_a65b5b6bd585804a194ab62c43ed07bf -->
 ## Returns all the audio notes from the friends of the current user and near to the position of the current user
@@ -251,11 +295,19 @@ fetch(url, {
 ```
 
 
-> Example response (401):
+> Example response (422):
 
 ```json
 {
-    "message": "Unauthenticated."
+    "message": "The given data was invalid.",
+    "errors": {
+        "longitude": [
+            "The longitude field is required."
+        ],
+        "latitude": [
+            "The latitude field is required."
+        ]
+    }
 }
 ```
 
@@ -1118,11 +1170,11 @@ fetch(url, {
 ```
 
 
-> Example response (401):
+> Example response (200):
 
 ```json
 {
-    "message": "Unauthenticated."
+    "success": "Successfully logged out."
 }
 ```
 
@@ -1165,13 +1217,6 @@ fetch(url, {
 ```
 
 
-> Example response (401):
-
-```json
-{
-    "message": "Unauthenticated."
-}
-```
 
 ### HTTP Request
 `GET api/users/search/{query_name}`
@@ -1212,12 +1257,10 @@ fetch(url, {
 ```
 
 
-> Example response (401):
+> Example response (200):
 
 ```json
-{
-    "message": "Unauthenticated."
-}
+null
 ```
 
 ### HTTP Request
@@ -1259,11 +1302,16 @@ fetch(url, {
 ```
 
 
-> Example response (401):
+> Example response (422):
 
 ```json
 {
-    "message": "Unauthenticated."
+    "message": "The given data was invalid.",
+    "errors": {
+        "id": [
+            "The id field is required."
+        ]
+    }
 }
 ```
 
@@ -1306,13 +1354,6 @@ fetch(url, {
 ```
 
 
-> Example response (401):
-
-```json
-{
-    "message": "Unauthenticated."
-}
-```
 
 ### HTTP Request
 `GET api/friends/{friend}`
@@ -1353,11 +1394,16 @@ fetch(url, {
 ```
 
 
-> Example response (401):
+> Example response (422):
 
 ```json
 {
-    "message": "Unauthenticated."
+    "message": "The given data was invalid.",
+    "errors": {
+        "id": [
+            "The id field is required."
+        ]
+    }
 }
 ```
 
@@ -1402,11 +1448,16 @@ fetch(url, {
 ```
 
 
-> Example response (401):
+> Example response (422):
 
 ```json
 {
-    "message": "Unauthenticated."
+    "message": "The given data was invalid.",
+    "errors": {
+        "id": [
+            "The id field is required."
+        ]
+    }
 }
 ```
 
@@ -1449,13 +1500,11 @@ fetch(url, {
 ```
 
 
-> Example response (200):
+> Example response (500):
 
 ```json
 {
-    "error": {
-        "error": "Sorry, unknown username or password."
-    }
+    "message": "Server Error"
 }
 ```
 
@@ -1498,11 +1547,11 @@ fetch(url, {
 ```
 
 
-> Example response (500):
+> Example response (200):
 
 ```json
 {
-    "message": "Server Error"
+    "success": "Successfully logged out."
 }
 ```
 
@@ -1605,7 +1654,7 @@ fetch(url, {
 ```
 
 
-> Example response (200):
+> Example response (302):
 
 ```json
 null
@@ -1650,17 +1699,10 @@ fetch(url, {
 ```
 
 
-> Example response (422):
+> Example response (302):
 
 ```json
-{
-    "message": "The given data was invalid.",
-    "errors": {
-        "email": [
-            "The email field is required."
-        ]
-    }
-}
+null
 ```
 
 ### HTTP Request
@@ -1704,7 +1746,7 @@ fetch(url, {
 ```
 
 
-> Example response (200):
+> Example response (302):
 
 ```json
 null
@@ -1749,23 +1791,10 @@ fetch(url, {
 ```
 
 
-> Example response (422):
+> Example response (302):
 
 ```json
-{
-    "message": "The given data was invalid.",
-    "errors": {
-        "token": [
-            "The token field is required."
-        ],
-        "email": [
-            "The email field is required."
-        ],
-        "password": [
-            "The password field is required."
-        ]
-    }
-}
+null
 ```
 
 ### HTTP Request
@@ -1807,11 +1836,11 @@ fetch(url, {
 ```
 
 
-> Example response (401):
+> Example response (500):
 
 ```json
 {
-    "message": "Unauthenticated."
+    "message": "Server Error"
 }
 ```
 
@@ -1854,11 +1883,16 @@ fetch(url, {
 ```
 
 
-> Example response (401):
+> Example response (422):
 
 ```json
 {
-    "message": "Unauthenticated."
+    "message": "The given data was invalid.",
+    "errors": {
+        "password": [
+            "The password field is required."
+        ]
+    }
 }
 ```
 
@@ -1901,11 +1935,11 @@ fetch(url, {
 ```
 
 
-> Example response (401):
+> Example response (500):
 
 ```json
 {
-    "message": "Unauthenticated."
+    "message": "Server Error"
 }
 ```
 
@@ -1948,12 +1982,10 @@ fetch(url, {
 ```
 
 
-> Example response (500):
+> Example response (200):
 
 ```json
-{
-    "message": "Server Error"
-}
+null
 ```
 
 ### HTTP Request
@@ -2047,13 +2079,6 @@ fetch(url, {
 ```
 
 
-> Example response (500):
-
-```json
-{
-    "message": "Server Error"
-}
-```
 
 ### HTTP Request
 `GET friends/{friend}`
@@ -2166,3 +2191,5 @@ fetch(url, {
 
 
 <!-- END_9e60c29c63c63da995606e142bb6e576 -->
+
+
