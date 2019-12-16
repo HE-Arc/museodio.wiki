@@ -1,4 +1,3 @@
 # Index/Home
 
-[[images/museodio_index.png]]
-
+![Index](images/museodio_index.png)
